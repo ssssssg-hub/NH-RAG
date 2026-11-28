@@ -1,0 +1,3 @@
+# Windows 배치 파일은 항상 CRLF로 유지 (LF면 cmd에서 레이블/goto가 오동작할 수 있음)
+*.bat text eol=crlf
+*.cmd text eol=crlf

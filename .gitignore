@@ -8,6 +8,11 @@ __pycache__/
 
 # Runtime data
 data/
+logs/
+
+# 임베딩 모델 / 반입용 wheel (용량이 커서 저장소에 넣지 않음)
+models/
+wheels/
 
 # Test
 .pytest_cache/
@@ -25,3 +30,5 @@ aidlc-docs/audit.md
 
 # Requirements (original drafts)
 requirements/
+data.backup*/
+ui_shots/

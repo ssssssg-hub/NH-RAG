@@ -1,0 +1,7 @@
+# 개발 PC 전용 (테스트). 내부망 서버에는 설치하지 않는다.
+-r requirements.txt
+pytest==9.0.2
+pytest-asyncio==1.3.0
+httpx==0.28.1
+# 브라우저 시나리오 테스트 (scripts/ui_smoke_test.py, 설치된 Chrome 사용)
+playwright==1.65.2
