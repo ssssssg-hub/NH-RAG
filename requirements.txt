@@ -1,15 +1,39 @@
-openai
-chromadb
-kuzu
-langchain
-langchain-community
-pydantic
-python-dotenv
-rich
-fastapi
-uvicorn
-sse-starlette
-sentence-transformers
-fastembed
-pytest
-pytest-asyncio
+# NH-RAG 의존성 (버전 고정: 내부망 오프라인 설치 재현성, NFR-B06)
+# 내부망 설치: pip install --no-index --find-links <wheels 폴더> -r requirements.txt
+# 반입용 wheel 준비 방법은 README "내부망 반입" 참고
+
+# ── 서버 / 공통 ──
+fastapi==0.135.1
+uvicorn==0.42.0
+sse-starlette==3.3.3
+pydantic==2.12.5
+python-dotenv==1.2.2
+openai==2.29.0
+chromadb==1.5.5
+
+# ── 문서 처리 ──
+langchain-core==1.2.20
+langchain-text-splitters==1.1.1
+pypdf==7.1.1
+olefile==0.47
+
+# ── 임베딩 (CPU) ──
+# 검증된 조합: torch 2.2.2 + numpy 1.26.4 + transformers 4.48.3 + sentence-transformers 3.4.1
+# (torch 2.2.2는 NumPy 2.x와 호환되지 않음. Python 3.11/3.12 필요)
+# torch는 CPU 휠을 사용한다. Windows 반입용은 https://download.pytorch.org/whl/cpu 에서 받는다.
+torch==2.2.2
+numpy==1.26.4
+transformers==4.48.3
+sentence-transformers==3.4.1
+
+# ── 한국어 형태소 분석 (BM25 키워드 검색 / 질의 키워드) ──
+kiwipiepy==0.25.1
+kiwipiepy_model==0.25.0
+
+# ── 배치 콘솔 출력 ──
+rich==14.3.3
+
+# ── 선택: fastembed 폴백 (NH_RAG_EMBEDDING_BACKEND=fastembed 일 때만 필요) ──
+# fastembed==0.9.1
+
+# 테스트 도구는 requirements-dev.txt (개발 PC 전용, 내부망 서버에는 설치하지 않음)
