@@ -1,4 +1,102 @@
-/* 리셋, CSS 변수, 공통 */
+/* 기본: 글꼴, 디자인 토큰, 리셋, 공통 요소
+ *
+ * 브랜드 색을 바꾸려면 --brand 계열 변수만 수정하면 된다 (라이트/다크 각각).
+ * 글꼴과 아이콘은 모두 로컬 파일이다 (내부망: 외부 CDN 없음).
+ */
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("/fonts/PretendardVariable.woff2") format("woff2-variations"),
+         url("/fonts/PretendardVariable.woff2") format("woff2");
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ── 라이트 테마 (기본) ── */
+:root {
+    --brand: #2f5bd3;
+    --brand-hover: #2549b0;
+    --brand-soft: #eef3ff;
+    --brand-border: #cddafb;
+    --on-brand: #ffffff;
+
+    --bg: #ffffff;
+    --bg-subtle: #f7f8fa;
+    --surface: #ffffff;
+    --surface-2: #f2f4f7;
+    --surface-hover: #eceff3;
+    --border: #e4e7ec;
+    --border-strong: #d0d5dd;
+
+    --text: #111827;
+    --text-2: #4b5563;
+    --text-3: #8a94a6;
+
+    --danger: #c8322b;
+    --danger-soft: #fef3f2;
+    --danger-border: #f8cdc9;
+    --warning: #9a5b00;
+    --warning-soft: #fff8eb;
+    --warning-border: #f5dca8;
+    --info: #2f5bd3;
+    --info-soft: #eef3ff;
+    --info-border: #cddafb;
+
+    --code-bg: #f6f7f9;
+    --mark-bg: #fff0a8;
+    --overlay: rgba(17, 24, 39, 0.32);
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --shadow-md: 0 4px 16px rgba(16, 24, 40, 0.08);
+    --shadow-lg: 0 12px 40px rgba(16, 24, 40, 0.16);
+
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --content-width: 760px;
+
+    color-scheme: light;
+}
+
+/* ── 다크 테마 ── */
+:root[data-theme="dark"] {
+    --brand: #7c9cff;
+    --brand-hover: #98b2ff;
+    --brand-soft: rgba(124, 156, 255, 0.12);
+    --brand-border: rgba(124, 156, 255, 0.32);
+    --on-brand: #0d1220;
+
+    --bg: #111318;
+    --bg-subtle: #15181e;
+    --surface: #181b22;
+    --surface-2: #1f232b;
+    --surface-hover: #262b34;
+    --border: #2a2f39;
+    --border-strong: #3a404c;
+
+    --text: #e8eaee;
+    --text-2: #aab1bd;
+    --text-3: #727a88;
+
+    --danger: #ff8a80;
+    --danger-soft: rgba(255, 138, 128, 0.1);
+    --danger-border: rgba(255, 138, 128, 0.3);
+    --warning: #f6c870;
+    --warning-soft: rgba(246, 200, 112, 0.1);
+    --warning-border: rgba(246, 200, 112, 0.3);
+    --info: #7c9cff;
+    --info-soft: rgba(124, 156, 255, 0.1);
+    --info-border: rgba(124, 156, 255, 0.3);
+
+    --code-bg: #1b1f27;
+    --mark-bg: rgba(246, 200, 112, 0.35);
+    --overlay: rgba(0, 0, 0, 0.55);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;
+}
 
 * {
     margin: 0;
@@ -6,63 +104,152 @@
     box-sizing: border-box;
 }
 
-:root {
-    --bg-primary: #0f0f1a;
-    --bg-secondary: #1a1a2e;
-    --bg-message-ai: rgba(255, 255, 255, 0.04);
-    --bg-input: rgba(255, 255, 255, 0.07);
-    --text-primary: #e8e8ed;
-    --text-secondary: #8b8fa3;
-    --accent: #6c5ce7;
-    --accent-hover: #7c6cf7;
-    --accent-glow: rgba(108, 92, 231, 0.25);
-    --border: rgba(255, 255, 255, 0.08);
-    --source-bg: rgba(108, 92, 231, 0.08);
-    --error: #ff6b6b;
-    --code-bg: rgba(0, 0, 0, 0.4);
-    --strong-color: #fff;
-    --heading-color: #fff;
-    --table-header-bg: rgba(255, 255, 255, 0.06);
-}
-
-:root[data-theme="light"] {
-    --bg-primary: #ffffff;
-    --bg-secondary: #f5f5f7;
-    --bg-message-ai: #f9f9fb;
-    --bg-input: #f0f0f3;
-    --text-primary: #1d1d1f;
-    --text-secondary: #6e6e73;
-    --accent: #6c5ce7;
-    --accent-hover: #5a4bd6;
-    --accent-glow: rgba(108, 92, 231, 0.15);
-    --border: rgba(0, 0, 0, 0.1);
-    --source-bg: rgba(108, 92, 231, 0.06);
-    --error: #e74c3c;
-    --code-bg: #f4f4f8;
-    --strong-color: #1d1d1f;
-    --heading-color: #1d1d1f;
-    --table-header-bg: rgba(0, 0, 0, 0.04);
-}
-
 html, body {
     height: 100%;
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--bg-primary);
-    color: var(--text-primary);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
 }
+
+button, input, textarea {
+    font-family: inherit;
+    color: inherit;
+}
+
+button { cursor: pointer; }
 
 .app {
     display: flex;
     flex-direction: column;
     height: 100vh;
+    height: 100dvh; /* 모바일 주소창에 입력창이 가려지지 않도록 */
+}
+
+[hidden] { display: none !important; }
+
+:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.icon-slot { display: inline-flex; align-items: center; justify-content: center; }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ── 공통 버튼 ── */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    white-space: nowrap;
+}
+
+.btn:hover { background: var(--surface-hover); }
+.btn .icon { width: 16px; height: 16px; }
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-2);
+    transition: background 0.15s, color 0.15s;
+}
+
+.icon-btn:hover { background: var(--surface-2); color: var(--text); }
+
+/* ── 연결 오류 배너 (상단) ── */
+
+.conn-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    background: var(--danger-soft);
+    border-bottom: 1px solid var(--danger-border);
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.retry-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.retry-btn:hover { border-color: var(--brand); color: var(--brand); }
+.retry-btn .icon { width: 14px; height: 14px; }
+
+.link-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-size: inherit;
+    padding: 0;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 0.4; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.15); }
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(24px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
 }

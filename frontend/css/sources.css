@@ -1,40 +1,133 @@
-/* Sources 접이식 UI */
+/* 출처 카드 (답변 위에 표시) */
 
 .sources {
-    margin-top: 14px;
-    border-top: 1px solid var(--border);
-    padding-top: 10px;
+    margin-bottom: 16px;
 }
+
+.sources-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.sources-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-2);
+}
+
+.sources-label .icon { width: 15px; height: 15px; color: var(--text-3); }
 
 .sources-toggle {
-    cursor: pointer;
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 500;
-    background: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     border: none;
-    padding: 4px 0;
-    transition: opacity 0.2s;
+    background: none;
+    color: var(--text-3);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 4px 6px;
+    border-radius: 6px;
 }
 
-.sources-toggle:hover { opacity: 0.7; }
+.sources-toggle:hover { color: var(--brand); background: var(--brand-soft); }
+.sources-toggle .icon { width: 14px; height: 14px; }
 
 .sources-list {
-    display: none;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
 }
-
-.sources-list.open { display: flex; }
 
 .source-item {
-    background: var(--source-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
     padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    border: 1px solid rgba(108, 92, 231, 0.1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    transition: border-color 0.15s, background 0.15s;
 }
 
-.source-item .source-name { color: #a29bfe; font-weight: 600; }
-.source-item .source-excerpt { color: var(--text-secondary); margin-top: 3px; line-height: 1.5; }
+.source-item:hover { border-color: var(--brand-border); background: var(--brand-soft); }
+
+.source-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: none;
+    padding: 0;
+    text-align: left;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+button.source-name:hover .source-file { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+
+.source-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.source-file {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.source-page {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-3);
+}
+
+.source-excerpt {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 펼치기: 발췌 전체 + 한 줄에 하나씩 */
+.sources.expanded .sources-list { grid-template-columns: 1fr; }
+.sources.expanded .source-excerpt { -webkit-line-clamp: unset; display: block; }
+
+/* 함께 찾은 용어 (사내 동의어 확장 안내) */
+.term-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 2px 0 10px;
+    font-size: 12.5px;
+    color: var(--text-3);
+    line-height: 1.5;
+}
+.term-note .icon { width: 13px; height: 13px; margin-top: 3px; flex-shrink: 0; }
+.term-note strong { color: var(--text-2); font-weight: 600; }
